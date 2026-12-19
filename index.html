@@ -33,6 +33,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
+    <script src="animations.js" defer></script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="assets/images/vishwaphoto.jpeg">
@@ -848,6 +849,12 @@
             <div class="footer-left">
                 <a href="#hero" class="footer-logo">Vishwakumar J</a>
                 <p>Building high quality, scalable, and responsive software solutions.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/vishwakumar-j-b90465358" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Vishwa1413" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://leetcode.com/u/Vishwa4545" target="_blank" rel="noopener noreferrer" title="LeetCode" aria-label="LeetCode"><i class="fa-solid fa-code"></i></a>
+                    <a href="mailto:vishwakumarj96@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
             </div>
 
             <div class="footer-nav">
@@ -982,22 +989,23 @@
 
             // Active Link Highlight on Scroll
             var sections = document.querySelectorAll('section[id]');
-            window.addEventListener('scroll', function () {
-                var scrollY = window.pageYOffset;
-                sections.forEach(function (current) {
-                    var sectionHeight = current.offsetHeight;
-                    var sectionTop = current.offsetTop - 120;
-                    var sectionId = current.getAttribute('id');
-                    var reqLink = document.querySelector('.nav-menu a[href*="' + sectionId + '"]');
-                    if (reqLink) {
-                        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                            reqLink.classList.add('active');
-                        } else {
-                            reqLink.classList.remove('active');
-                        }
-                    }
+            var spyLinks = document.querySelectorAll('.nav-menu a.nav-link');
+            function updateActiveLink() {
+                var pos = window.pageYOffset + 140;
+                var current = sections[0].id;
+                sections.forEach(function (sec) {
+                    if (pos >= sec.offsetTop) current = sec.id;
                 });
-            });
+                if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 5) {
+                    current = sections[sections.length - 1].id;
+                }
+                spyLinks.forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+                });
+            }
+            window.addEventListener('scroll', updateActiveLink);
+            window.addEventListener('load', updateActiveLink);
+            updateActiveLink();
 
             // Fail-safe Base64 Download Handler for Resume (Guarantees download on all devices/Vercel)
             var pdfBase64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MDcyNTA4NDMwMiswNScwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDcyNTA4NDMwMiswNScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjU3Ngo+PgpzdHJlYW0KR2IhI11nTicmTSg0R3BZbSRCYG9TbiQ0VCUrdE04JVNbUWBHJkdbXzItInBhNisxblssZSMmWUVFLk1kUGpmLGg6SEQnQzpGXzI3LGRzJDQ+JEJWXSI/K25fYjI2bkNFMGU7W0VzMFI4QS1BaUJbMzReJFBnbUchKDQ/YiQqIWNVVltHLjYxVWo7P1Nic0pUL0smJzNfWSs2bF5kLG9OW09yUVpXNDVkSj5FMlJQPixMPFZVNi1vZlRPcHBWX0hoJDQsbWUpbzRwQXFFXDVrNV46cytLTlhWXlNQI2ZDIWhvR3RuT2pmISk9PVI9WT1QRWRgRVQha0RvWjFYVjRzKkoqPCdeWj88dElzKUErSl9eZnRsYUFoUy0nJWd0SixGUWFTXjE4MEIpJkBIWjJDWl9zKGUtN2IsZVMnXkIkcmMpOUpRWSQtanVQKWs3WFk8ampjMFFrWG1BYiYzQ148Ozg1OFhqMDZqJWk3KTVeMipPZmE3SSpPPmleLWsiN2VKZyQ8STBfTGhkdE1nS1xONDNrPD4/Q3JjN1hdPUdZZGc5KFFvWzAiUEdyRyZmb1AkK0o8WEkxUFEsRl5tWTpGLDhyTydhajxRLSVfbWZEaEdbNGUuMmg6aDhZZSpUbVVWUEBEJVdaQlgyXTFDKD5ORENmUDNhXz11ST4nbj9dP3JmWDY8TzZOIXBcYik4NT4rRzZdNiFIUVpDSmAlXyhKMF81SDVgJzY2P1RGQ1EuXSgobWhEayk1NVQhY2BXdXJsJFxPbFpUXjM/aGZpRGNgJUc1UFw8XG0iKCNPZkMzVFpYRVM2dVlzYUpYXz0nJm8sZ1NlPWwyYTleQk9VTnV1Oz5nKyYsYFdYM2NjM3FYXFosWiNBYmZDPk5uaz5GPGssJ3JzKSU+WD1odEpdLm5JdUw6SCxtLl4vPklVKlJUaidvUiRFWm4idTcpbzFUMUw/U01IWEM5YStUNmAuVTZNNHBLNHM5Vyg1QkpsPWY7L11yTmBjbTUwJFJVUUtkTSkoc05AJmAnZmRVQWkra3BRak1jJ2FZRSIhcEVfTCpddTRXOFAqWi1KYEdaZSFCSTVRPSYlKm83I0VhPylKPjNEOydrMklnTl9ZbitQby0xdTV0PGg0UDNANjVKOTFDM3FzMT1YTWQ0OmhRdCYwTClgayVYJlM0QWptS3MubCIzNkJTX1pDUXVZTmg7OGNzLU4yK0UoVDhxNnFaW3FiY2UvYTFrREhVPCM/QCNFJ1lvVT08Zk04WS9WbGZZTU9TYUdxXWhWQzhvXUohO15OUWc0OTx1VSdWVjNHKU4kJ2o1NjgxLWNfW2QjK21eaGxvIW08bUdBJWU3RSFQWS5VLDVMOFM7ai1sOSlkT1BLTSY1cyU9IWo4VTQ+Qy8yO1NiLj9rN0Q0RF9EZ0RYTlo6MzU9Q11nQ3JAWD9wN09ASVE8OHAiLldLSVlaWFBsanMoJHFiSjorJkI0KylpI1pLW0VOQl1ua1NbWyNwKD9KIjUjQ2YwNi1tWkg5TFheVyRhSGY7WEdbcFVsNC9ENEwmU1QyOD1YbkZFRm1HNUxiNmA0K245YDdNXE81UTRsLkNqRUo+SCZfKjtwQWpRQ1o1JC5NNzMvOUdsPz8tYi0tZ1NsSkk+VV4zM1BbVCUxJVk1RS5zbz0xdU44Uy1cPEd0Z2heWC1RTTQvLF42J1JkaEpCLnJpKkBbXl4tTlVWY21VJ1dXTUVIJSU8cyFUZVE7I007Vi0xQVM9ZCgrNmBjKSlQZWsxQEk6cG9XSmAoJi5xPFNlPGpNK3BhQFBROkJRU2x0ZjlfU11iVDpldWFqP3U8OlxmJSlTNENoRj8zQV9rUDNJcTRuR1lDbCExMkYoPzFZdE0qRnRlPVxlP0YzbmExNz0+TGo6R2VSPzYpY1g5Nz4yQ0FJMCFbYiQyNmk3RCgoYkhXUmtoYz1JSTRrdUpdcmpcO15uU0hmdElYOFolPkBGJTNXUDtsPGFURjdkWkxOWm9YdSs4WmQ7YU9OTHVDazEyUzVJNHFAbCFCR0gwPkBvKz5KSCNwXVRdLHVjOnRfQi5AOD4rW1I/JyQpZFwwUzw/YztoY2FRVklBL2c0SDNhaWthNiwvQCo1XHAkKDhcJWFOWl9TPy9qMlFVJTZJZkowKjxRLz9wTj5OMjVDI24+cl1ETEgnXTtJcW8oPFFSQSFma2ItMltnPkdmSDBXLk4/XyZLJShlcUYvV0VHQTV0JTIzPjowWz1eXVdSO0RwK1glWWxDMS9TblgjLlpAIjAzM2lKQUZAXm4iOFtbQ1RpJDpELytAYi9oI3JESm5LK0FBOS9BIUMwL0gpVGozXTRHJFpfZSQ1Q0QoS1dsbT5NVEJCIitpaWkjRVdaIlI7aGcnbFI4XWgnRls4LW9qbygoWEI6OUlAJklQIzJJQXUpSFZsVVI9YVhaKCE9bHInImRIWThyITVZJ0BFL05pQEw2P2t1LSlUZnE7U2s0SkxDQzYqOmdmXVZnPiM0IUFscWJNU1lxRjpmXlImNVthcUc2RDZkTVk9W3M/KkJfaytqUjQtNUxHImFiUiJqSE4oPSllLW9NcUVUZEBwR1pTPT4oSmg+JXA3OzpsOlpFUy5eVEQ0Rm8sOy4qclZWTVF1W1o3MUhrNTkybE5dJ2pULiEhZ0lJRTdsVmUoVF9WUUVCLz9vZCYubS9VQGBIUWhqcjQnQVBTZWpKQFI0IUk6TGpxW0pvcjVuIW00R0JSJjpydCoyIVMnbChoYE8ycUZjMSxINykwQGlbXUlIcGhPUGM/LGJaJEhDJksoLkg3YCQ+Ik5iTjVUaG9SKXFvczNNKF5vPC91X2JxcSNZaE5iX11fXk1TbnJoJ0NDYzlta1grNCNwKnQ9UGNoZydLSlwwOzlkVzFNYW5IYSYxPzwnKVhiQC4/UiMqQz5ba2hiLEQqaS9DLzd0U19eU0c1UzBzbyFVSj1XW2QvMV1JaDFbUmcwSlVLU1JjVF40NS1iUGIrVmY4L2BdIVs5LklIWVk4OkYnUG8lRURZKjshVGkvYiU/RHA2dD9Na0otSTZDWGhXSzZHTW5hZydvXV5kRlclQ2gnPWBRIUZiVl5vWmhlbDJpMTlGUEduJzFxdG0pMllMOic0bl4xISVyMCE6YDZIS0s7QUwwXGgsWjc7YG8+YzFQY2pSJVBqUkU9L2lOanRSQldAYTRCUkxwLS9EbkJhPWItZzdLIkJBYFRiLiRUUFBIN1U9aTlTRmpoaDhJYV5aP28wNW0/M1FhYydFcllHSWBXdXVJKClXMltNOFMwV0RaRnRObnA/a2pTZiEiUzlScSMvIiQvWyIqUltMIyY8RCcnL1opOUxyPWhLa1cxbG9uOUgiJWgzY1MtMTFeVygqWXFfMF5IXVVVWFRzMXVII1Y9SE1vVztSTkw2JFBUfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDg3MiAwMDAwMCBuIAowMDAwMDAwOTMxIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGJlYzg2M2Y0ZjNjOGE2YmRjOTVhMmY2NzRiODQ3YWQyPjxiZWM4NjNmNGYzYzhhNmJkYzk1YTJmNjc0Yjg0N2FkMj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMzU5OAolJUVPRgo=";
