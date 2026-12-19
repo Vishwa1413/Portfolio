@@ -2584,3 +2584,116 @@ html { overflow-x: hidden; max-width: 100%; }
         line-height: 1.6;
     }
 }
+/* ===== CONTENT CENTER FIX ===== */
+.container:not(.navbar) {
+    padding-right: 1.5rem;
+}
+
+/* ===== SLIM FOOTER (append at END of style.css) ===== */
+.footer.footer-slim {
+    padding: 2.25rem 0 0;
+}
+
+.footer-slim-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.75rem;
+}
+
+.footer-slim-logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.footer-slim-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.6rem;
+}
+
+.footer-slim-links a {
+    color: #94a3b8;
+    font-size: 0.92rem;
+    transition: var(--transition);
+}
+
+.footer-slim-links a:hover {
+    color: #ffffff;
+}
+
+.footer-slim-social {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.footer-slim-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.footer-slim-social a:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    transform: translateY(-3px);
+}
+
+.footer-slim-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.1rem 0;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.footer-slim-bottom p {
+    margin: 0;
+}
+
+.footer-slim-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #94a3b8;
+    transition: var(--transition);
+}
+
+.footer-slim-top:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .footer-slim-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.1rem;
+    }
+
+    .footer-slim-links {
+        justify-content: center;
+        gap: 0.35rem 1.25rem;
+    }
+
+    .footer-slim-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.6rem;
+    }
+}
