@@ -1871,7 +1871,7 @@ img {
         width: max-content;
     }
 
-    /* Modern Cricbuzz-Style Right-Side Mobile Drawer Navigation */
+    /* Full-Screen Mobile Menu Overlay */
     .nav-toggle {
         display: flex;
         align-items: center;
@@ -1900,13 +1900,13 @@ img {
         left: 0;
         width: 100vw;
         height: 100vh;
-        background: rgba(15, 23, 42, 0.5);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(10, 15, 29, 0.9) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         opacity: 0;
         visibility: hidden;
-        transition: all 0.3s ease;
-        z-index: 998;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
     }
 
     .nav-overlay.active {
@@ -1914,177 +1914,32 @@ img {
         visibility: visible;
     }
 
-    /* Right-Side Drawer sliding in from RIGHT */
-    .nav-menu {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 300px;
-        max-width: 82vw;
-        height: 100vh;
-        background: var(--bg-primary);
-        border-left: 1px solid var(--border-color);
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: stretch;
-        padding: 0;
-        gap: 0;
-        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
-        z-index: 1000;
-        overflow-y: auto;
-    }
-
-    .nav-menu.active {
-        right: 0;
-    }
-
-    /* Mobile Drawer Header (Logo / Name on Left + X Close Button on Right) */
-    .nav-menu-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: var(--bg-primary);
-        padding: 1.25rem 1.5rem;
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .nav-logo-drawer {
-        font-size: 1.25rem;
-        font-weight: 800;
-        color: var(--text-main);
-    }
-
-    .nav-menu-close {
-        background: var(--bg-secondary);
-        border: 1px solid var(--border-color);
-        color: var(--text-main);
-        font-size: 1.2rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        transition: var(--transition);
-    }
-
-    .nav-menu-close:hover {
-        background: var(--accent-blue-light);
-        color: var(--accent-blue);
-        border-color: var(--accent-blue-border);
-    }
-
-    /* Clean Mobile Menu Items (Spacious, sleek format) */
-    .nav-menu {
-        padding: 0 1rem 2rem 1rem !important;
-    }
-
-    .nav-item {
-        width: 100%;
-        margin-top: 0.35rem;
-    }
-
-    .nav-link {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.85rem 1.15rem;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #0f172a !important;
-        background: transparent;
-        border-radius: var(--radius-md);
-        transition: var(--transition);
-        border-left: none;
-    }
-
-    .nav-link i {
-        font-size: 1.15rem;
-        color: var(--accent-blue);
-        width: 24px;
-        text-align: center;
-    }
-
-    .nav-link:hover, .nav-link.active {
-        background: var(--accent-blue-light) !important;
-        color: var(--accent-blue) !important;
-    }
-
-    [data-theme="dark"] .nav-menu {
-        background-color: #0a0f1d !important;
-    }
-
-    [data-theme="dark"] .nav-menu-header {
-        background-color: #0a0f1d !important;
-        border-bottom-color: #1f2937 !important;
-    }
-
-    [data-theme="dark"] .nav-link {
-        color: #f9fafb !important;
-    }
-
-    [data-theme="dark"] .nav-link:hover,
-    [data-theme="dark"] .nav-link.active {
-        background: rgba(56, 189, 248, 0.15) !important;
-        color: #38bdf8 !important;
-    }
-
-    [data-theme="dark"] .nav-logo-drawer {
-        color: #ffffff !important;
-    }
-
-    .nav-link::after {
-        display: none;
-    }
-
+    /* Staggered animation delays for links */
+    .nav-link:nth-child(1) { animation: fadeSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(2) { animation: fadeSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(3) { animation: fadeSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(4) { animation: fadeSlideIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(5) { animation: fadeSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(6) { animation: fadeSlideIn 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(7) { animation: fadeSlideIn 1.0s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .nav-link:nth-child(8) { animation: fadeSlideIn 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
     .btn-nav-contact {
-        margin: 1.25rem;
-        width: calc(100% - 2.5rem);
-        justify-content: center;
-        background: var(--accent-blue);
-        color: #ffffff !important;
-        border-radius: var(--radius-md);
-        border-left: none !important;
+        animation: fadeSlideIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
-    .btn-nav-contact i {
-        color: #ffffff !important;
+    @keyframes fadeSlideIn {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
     }
 
-    .about-grid {
-        grid-template-columns: 1fr;
+    /* Ensure no horizontal overflow */
+    .nav-menu * {
+        box-sizing: border-box;
     }
 
-    /* Timeline Mobile */
-    .timeline::before {
-        left: 20px;
-    }
-
-    .timeline-item {
-        width: 100%;
-        padding-left: 3.5rem !important;
-        padding-right: 0 !important;
-    }
-
-    .timeline-item:nth-child(even) {
-        left: 0;
-    }
-
-    .timeline-dot {
-        left: 0 !important;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .back-to-top {
-        margin-left: 0;
+    .nav-menu {
+        overflow-x: hidden;
     }
 }
